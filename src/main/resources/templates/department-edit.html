@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Department</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #198754;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Edit Department</h2>
+
+    <form th:action="@{/departments/update}"
+          th:object="${department}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Department Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Description</label>
+        <textarea th:field="*{description}" required></textarea>
+
+        <button type="submit">Update Department</button>
+    </form>
+
+    <p><a th:href="@{/departments}">Back to Departments</a></p>
+</div>
+</body>
+</html>

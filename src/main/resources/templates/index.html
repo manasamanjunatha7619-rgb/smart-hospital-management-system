@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Hospital Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(255,255,255,0.78),
+                                rgba(255,255,255,0.82)),
+                url('/images/v870-tang-35.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #24344d;
+        }
+
+        /* Navigation bar */
+        nav {
+            background: #123d83;
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 35px;
+        }
+
+        .logo h2 {
+            font-size: 21px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            margin-top: 4px;
+            color: #dceaff;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            color: #8ee8e0;
+        }
+
+        /* Main heading */
+        .welcome {
+            text-align: center;
+            padding: 38px 15px 25px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            color: #123d83;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #53647a;
+            font-size: 15px;
+        }
+
+        /* Dashboard cards */
+        .dashboard {
+            width: 90%;
+            max-width: 1150px;
+            margin: 20px auto 45px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.91);
+            border-radius: 15px;
+            padding: 28px 18px;
+            text-align: center;
+            border-top: 5px solid #1765b1;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+        }
+
+        .card-icon {
+            font-size: 38px;
+            margin-bottom: 13px;
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .count {
+            font-size: 32px;
+            font-weight: bold;
+            color: #13866f;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #138b79;
+            color: white;
+            padding: 11px 19px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #086657;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #53647a;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">🏥</div>
+            <div>
+                <h2>Smart Hospital</h2>
+                <p>Management System</p>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/patients}">Patients</a>
+            <a th:href="@{/doctors}">Doctors</a>
+            <a th:href="@{/appointments}">Appointments</a>
+            <a th:href="@{/departments}">Departments</a>
+        </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+        <h1>Hospital Administration Dashboard</h1>
+        <p>Manage patients, doctors, appointments and departments in one place.</p>
+    </section>
+
+    <!-- Dashboard Cards -->
+    <section class="dashboard">
+
+        <div class="card">
+            <div class="card-icon">👩‍⚕️</div>
+            <h2>Patients</h2>
+            <div class="count" th:text="${totalPatients}">0</div>
+            <p>Register and manage hospital patients.</p>
+            <a th:href="@{/patients}" class="btn">View Patients</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🩺</div>
+            <h2>Doctors</h2>
+            <div class="count" th:text="${totalDoctors}">0</div>
+            <p>Manage hospital doctors and specialists.</p>
+            <a th:href="@{/doctors}" class="btn">View Doctors</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📅</div>
+            <h2>Appointments</h2>
+            <div class="count" th:text="${totalAppointments}">0</div>
+            <p>Book and manage patient appointments.</p>
+            <a th:href="@{/appointments}" class="btn">View Appointments</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏥</div>
+            <h2>Departments</h2>
+            <div class="count" th:text="${totalDepartments}">0</div>
+            <p>Manage hospital departments.</p>
+            <a th:href="@{/departments}" class="btn">View Departments</a>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Smart Hospital Management System | All Rights Reserved
+    </footer>
+
+</body>
+</html>

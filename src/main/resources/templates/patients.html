@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background:
+                linear-gradient(rgba(255,255,255,0.88),
+                                rgba(255,255,255,0.90)),
+                url('/images/v870-tang-35.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #24344d;
+        }
+
+        nav {
+            background: #123d83;
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #8ee8e0;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 25px;
+            background: rgba(255,255,255,0.94);
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #173b67;
+            margin-top: 0;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .add {
+            background: #168b70;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .search-box {
+            padding: 11px;
+            width: 280px;
+            max-width: 100%;
+            border: 1px solid #b9c6d5;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #173b67;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f0f5fa;
+        }
+
+        tr:hover {
+            background: #e3f1fa;
+        }
+
+        .edit {
+            color: #1765b1;
+            text-decoration: none;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .delete {
+            color: #d62828;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 22px;
+            color: #173b67;
+            text-decoration: none;
+        }
+
+        .no-results {
+            display: none;
+            padding: 20px;
+            text-align: center;
+            color: #d62828;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #53647a;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 15px;
+                padding: 15px;
+            }
+
+            .top-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🏥 Smart Hospital</div>
+
+        <div class="nav-links">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/patients}">Patients</a>
+            <a th:href="@{/doctors}">Doctors</a>
+            <a th:href="@{/appointments}">Appointments</a>
+            <a th:href="@{/departments}">Departments</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <h2>Patient Management</h2>
+
+        <div class="top-actions">
+
+            <a class="add" th:href="@{/patients/new}">
+                + Add New Patient
+            </a>
+
+            <input
+                type="text"
+                id="searchInput"
+                class="search-box"
+                placeholder="Search by name, phone, email or ID..."
+                onkeyup="searchPatients()">
+
+        </div>
+
+        <table id="patientTable">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="patient : ${patients}">
+
+                    <td th:text="${patient.id}"></td>
+                    <td th:text="${patient.name}"></td>
+                    <td th:text="${patient.age}"></td>
+                    <td th:text="${patient.gender}"></td>
+                    <td th:text="${patient.phone}"></td>
+                    <td th:text="${patient.email}"></td>
+                    <td th:text="${patient.address}"></td>
+
+                    <td>
+                        <a class="edit"
+                           th:href="@{/patients/edit/{id}(id=${patient.id})}">
+                            Edit
+                        </a>
+
+                        <a class="delete"
+                           th:href="@{/patients/delete/{id}(id=${patient.id})}"
+                           onclick="return confirm('Delete this patient?')">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <div id="noResults" class="no-results">
+            No matching patients found.
+        </div>
+
+        <a class="back" th:href="@{/}">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    <footer>
+        © 2026 Smart Hospital Management System | All Rights Reserved
+    </footer>
+
+    <script>
+        function searchPatients() {
+
+            let input = document
+                .getElementById("searchInput")
+                .value.toLowerCase();
+
+            let table = document.getElementById("patientTable");
+            let rows = table.getElementsByTagName("tbody")[0]
+                            .getElementsByTagName("tr");
+
+            let visibleCount = 0;
+
+            for (let i = 0; i < rows.length; i++) {
+
+                let rowText = rows[i].innerText.toLowerCase();
+
+                if (rowText.includes(input)) {
+                    rows[i].style.display = "";
+                    visibleCount++;
+                } else {
+                    rows[i].style.display = "none";
+                }
+            }
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "block" : "none";
+        }
+    </script>
+
+</body>
+</html>

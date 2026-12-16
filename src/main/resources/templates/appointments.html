@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Appointment Management</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+        h2 { color: #173f7a; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #173f7a;
+            color: white;
+        }
+        button {
+            background: #159b83;
+            color: white;
+            padding: 10px 16px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Appointment Management</h2>
+
+<a href="/appointments/new">
+    <button>+ Book New Appointment</button>
+</a>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date and Time</th>
+        <th>Reason</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="a : ${appointments}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.patient != null ? a.patient.name : 'N/A'}"></td>
+        <td th:text="${a.doctor != null ? a.doctor.name : 'N/A'}"></td>
+        <td th:text="${a.appointmentDate}"></td>
+        <td th:text="${a.reason}"></td>
+        <td th:text="${a.status}"></td>
+    </tr>
+</table>
+
+<br>
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

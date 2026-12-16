@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Appointment</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background: #198754;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Book Appointment</h2>
+
+    <form th:action="@{/appointments/save}"
+          th:object="${appointment}" method="post">
+
+        <label>Select Patient</label>
+        <select name="patientId" required>
+            <option value="">Choose Patient</option>
+            <option th:each="p : ${patients}"
+                    th:value="${p.id}"
+                    th:text="${p.name}">
+            </option>
+        </select>
+
+        <label>Select Doctor</label>
+        <select name="doctorId" required>
+            <option value="">Choose Doctor</option>
+            <option th:each="d : ${doctors}"
+                    th:value="${d.id}"
+                    th:text="${d.name}">
+            </option>
+        </select>
+
+        <label>Appointment Date and Time</label>
+        <input type="datetime-local"
+               th:field="*{appointmentDate}" required>
+
+        <label>Reason</label>
+        <textarea th:field="*{reason}" required></textarea>
+
+        <label>Status</label>
+        <select th:field="*{status}">
+            <option value="Scheduled">Scheduled</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <button type="submit">Book Appointment</button>
+    </form>
+
+    <p><a th:href="@{/appointments}">Back to Appointments</a></p>
+</div>
+
+</body>
+</html>

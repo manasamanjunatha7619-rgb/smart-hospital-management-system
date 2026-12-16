@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+        .form-box {
+            background: white;
+            padding: 25px;
+            max-width: 450px;
+            margin: auto;
+            border-radius: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #168653;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Doctor Registration</h2>
+
+    <form th:action="@{/doctors/save}"
+          th:object="${doctor}" method="post">
+
+        <label>Doctor Name</label>
+        <input type="text" th:field="*{name}" required>
+
+        <label>Specialization</label>
+        <input type="text" th:field="*{specialization}" required>
+
+        <label>Phone</label>
+        <input type="text" th:field="*{phone}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" required>
+
+        <button type="submit">Save Doctor</button>
+    </form>
+
+    <p><a th:href="@{/doctors}">Back to Doctors</a></p>
+</div>
+
+</body>
+</html>

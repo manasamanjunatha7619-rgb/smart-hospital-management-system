@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Department Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #173b78;
+        }
+
+        .add-btn {
+            display: inline-block;
+            background: #159b79;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #173b78;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f5fa;
+        }
+
+        .edit {
+            color: #0879d1;
+            text-decoration: none;
+            margin-right: 10px;
+        }
+
+        .delete {
+            color: #dc3545;
+            text-decoration: none;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #173b78;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Department Management</h2>
+
+    <a class="add-btn" th:href="@{/departments/new}">
+        + Add New Department
+    </a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Department Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="d : ${departments}">
+
+                <td th:text="${d.id}"></td>
+
+                <td th:text="${d.name}"></td>
+
+                <td th:text="${d.description}"></td>
+
+                <td>
+                    <a class="edit"
+                       th:href="@{/departments/edit/{id}(id=${d.id})}">
+                        Edit
+                    </a>
+
+                    <a class="delete"
+                       th:href="@{/departments/delete/{id}(id=${d.id})}"
+                       onclick="return confirm('Are you sure you want to delete this department?')">
+                        Delete
+                    </a>
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(departments)}">
+                <td colspan="4" style="text-align:center;">
+                    No departments registered yet.
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <a class="back" th:href="@{/}">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
